@@ -12,7 +12,7 @@ interface Props {
   apiKey: string;
   level: Level;
   onLevelChange: (l: Level) => void;
-  onSelect: (video: Video) => void;
+  onSelect: (video: Video, suggestions: Video[]) => void;
   onChangeKey: () => void;
 }
 
@@ -170,7 +170,7 @@ export const VideoList: React.FC<Props> = ({ apiKey, level, onLevelChange, onSel
       {!loading && !error && videos.length > 0 && (
         <div className={styles.grid}>
           {videos.map(video => (
-            <VideoCard key={video.id} video={video} onClick={onSelect} />
+            <VideoCard key={video.id} video={video} onClick={v => onSelect(v, videos)} />
           ))}
         </div>
       )}

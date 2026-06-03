@@ -1,8 +1,7 @@
 .page {
   min-height: 100vh;
-  background: linear-gradient(160deg, #1a1a2e 0%, #16213e 100%);
-  padding: 0 0 40px;
-  position: relative;
+  background: #0f0f1a;
+  padding-bottom: 60px;
 }
 
 /* ── Header ── */
@@ -10,39 +9,42 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: clamp(10px, 2.5vw, 16px) clamp(12px, 3vw, 24px);
-  background: rgba(255,255,255,0.05);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: clamp(10px, 2.5vw, 14px) clamp(12px, 3vw, 20px);
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
   flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
 }
 
 .backBtn {
-  background: rgba(255,255,255,0.12);
-  border: 2px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255,255,255,0.2);
   color: #fff;
-  border-radius: 12px;
-  padding: 8px 16px;
-  font-size: clamp(0.82rem, 2.5vw, 1rem);
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: clamp(0.78rem, 2.2vw, 0.92rem);
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s, transform 0.15s;
   font-family: inherit;
   white-space: nowrap;
   flex-shrink: 0;
-  min-height: 40px;
+  min-height: 38px;
 }
 
 .backBtn:hover {
-  background: rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.18);
   transform: translateX(-2px);
 }
 
 .title {
   flex: 1;
-  font-size: clamp(0.88rem, 2.5vw, 1.1rem);
+  font-size: clamp(0.82rem, 2.2vw, 1rem);
   font-weight: 700;
-  color: #fff;
+  color: rgba(255,255,255,0.92);
   margin: 0;
   min-width: 0;
   overflow: hidden;
@@ -50,66 +52,222 @@
   white-space: nowrap;
 }
 
-
 .levelBadge {
   color: #fff;
   border-radius: 20px;
-  padding: 6px 14px;
-  font-size: clamp(0.75rem, 2vw, 0.88rem);
+  padding: 5px 12px;
+  font-size: clamp(0.72rem, 1.8vw, 0.82rem);
   font-weight: 800;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
 .scoreBadge {
   background: linear-gradient(135deg, #ffb300, #ff8f00);
   color: #fff;
   border-radius: 20px;
-  padding: 6px 16px;
-  font-size: clamp(0.82rem, 2.5vw, 1rem);
+  padding: 5px 14px;
+  font-size: clamp(0.78rem, 2vw, 0.92rem);
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(255,179,0,0.4);
+  box-shadow: 0 3px 10px rgba(255,179,0,0.35);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-/* On very small screens, allow score badge to drop to second line */
 @media (max-width: 380px) {
-  .header { row-gap: 6px; }
-  .title  { width: 100%; flex: none; order: -1; white-space: normal; font-size: 0.82rem; }
+  .title { width: 100%; flex: none; order: -1; white-space: normal; font-size: 0.78rem; }
 }
 
 /* ── Player ── */
 .playerWrap {
   width: 100%;
-  max-width: 900px;
-  margin: clamp(16px, 4vw, 28px) auto 0;
-  padding: 0 clamp(10px, 3vw, 16px);
+  max-width: 960px;
+  margin: 18px auto 0;
+  padding: 0 clamp(8px, 2.5vw, 16px);
   aspect-ratio: 16 / 9;
 }
 
 .playerInner {
   width: 100%;
   height: 100%;
-  border-radius: clamp(10px, 3vw, 20px);
+  border-radius: clamp(8px, 2vw, 16px);
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.7);
+  position: relative;  /* anchor for overlay blocks */
+  background: #000;
 }
 
-.playerInner iframe {
-  border-radius: inherit;
+.ytContainer {
+  width: 100%;
+  height: 100%;
 }
 
+.ytContainer iframe {
+  width: 100% !important;
+  height: 100% !important;
+}
 
-/* ── Hint ── */
+/* ── YouTube navigation blockers ──────────────────────────────────────────────
+   Transparent overlays with pointer-events: auto that prevent all clicks from
+   reaching YouTube's interactive elements (title link, logo, suggested videos).
+   z-index: 10 ensures they float above the iframe.
+────────────────────────────────────────────────────────────────────────────── */
+
+/* Blocks the entire top bar where the video title link lives */
+.blockTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  z-index: 10;
+  cursor: default;
+  pointer-events: auto;
+  background: transparent;
+}
+
+/* Blocks the YouTube logo and menu icon in the bottom-right corner */
+.blockLogo {
+  position: absolute;
+  bottom: 28px;
+  right: 0;
+  width: 180px;
+  height: 60px;
+  z-index: 10;
+  cursor: default;
+  pointer-events: auto;
+  background: transparent;
+}
+
+/* ── Quiz hint ── */
 .quizHint {
   text-align: center;
-  margin-top: clamp(12px, 3vw, 20px);
-  padding: 0 16px;
-  color: rgba(255,255,255,0.5);
-  font-size: clamp(0.78rem, 2.2vw, 0.9rem);
+  margin: clamp(10px, 2.5vw, 16px) auto 0;
+  max-width: 960px;
+  padding: 10px clamp(12px, 3vw, 20px);
+  color: rgba(255,255,255,0.45);
+  font-size: clamp(0.76rem, 2vw, 0.88rem);
   font-weight: 500;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  width: calc(100% - clamp(16px, 5vw, 32px));
+}
+
+/* ── Suggestion videos ── */
+.suggestions {
+  max-width: 960px;
+  margin: clamp(20px, 4vw, 32px) auto 0;
+  padding: 0 clamp(8px, 2.5vw, 16px);
+}
+
+.sugTitle {
+  font-size: clamp(1rem, 3vw, 1.15rem);
+  font-weight: 800;
+  color: rgba(255,255,255,0.88);
+  margin: 0 0 14px;
+}
+
+.sugScroll {
+  display: flex;
+  gap: clamp(10px, 2.5vw, 14px);
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.15) transparent;
+}
+
+.sugScroll::-webkit-scrollbar       { height: 4px; }
+.sugScroll::-webkit-scrollbar-track { background: transparent; }
+.sugScroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 4px; }
+
+.sugCard {
+  flex-shrink: 0;
+  width: clamp(200px, 30vw, 260px);
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  transition: transform 0.18s, border-color 0.18s, background 0.18s;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sugCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.1);
+}
+
+@media (hover: none) {
+  .sugCard:active { transform: scale(0.97); }
+}
+
+.sugThumbWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #1a1a2e;
+}
+
+.sugThumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s;
+}
+
+.sugCard:hover .sugThumb { transform: scale(1.05); }
+
+.sugPlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: #fff;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.sugCard:hover .sugPlay { opacity: 1; }
+
+@media (hover: none) {
+  .sugPlay { opacity: 0.55; font-size: 1.4rem; }
+}
+
+.sugInfo {
+  padding: 10px 12px 12px;
+}
+
+.sugVideoTitle {
+  margin: 0 0 4px;
+  font-size: clamp(0.78rem, 2.2vw, 0.88rem);
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sugChannel {
+  margin: 0;
+  font-size: clamp(0.7rem, 1.8vw, 0.76rem);
+  color: rgba(255,255,255,0.45);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ── Error state ── */
@@ -123,14 +281,12 @@
   text-align: center;
 }
 
-.errorEmoji {
-  font-size: clamp(3rem, 12vw, 5rem);
-}
+.errorEmoji { font-size: clamp(3rem, 12vw, 5rem); }
 
 .errorMsg {
-  font-size: clamp(0.95rem, 3vw, 1.2rem);
+  font-size: clamp(0.92rem, 2.8vw, 1.1rem);
   font-weight: 600;
-  color: rgba(255,255,255,0.8);
-  max-width: 480px;
+  color: rgba(255,255,255,0.75);
+  max-width: 440px;
   line-height: 1.5;
 }

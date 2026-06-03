@@ -9,6 +9,7 @@ const App: React.FC = () => {
   const [apiKey,        setApiKey]        = useState(() => getApiKey());
   const [level,         setLevel]         = useState<Level>(1);
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
+  const [suggestions,   setSuggestions]   = useState<Video[]>([]);
 
   if (!apiKey) {
     return <ApiKeySetup onSaved={setApiKey} />;
@@ -18,6 +19,7 @@ const App: React.FC = () => {
     return (
       <VideoPlayer
         video={selectedVideo}
+        suggestions={suggestions}
         level={level}
         onBack={() => setSelectedVideo(null)}
       />
@@ -29,7 +31,10 @@ const App: React.FC = () => {
       apiKey={apiKey}
       level={level}
       onLevelChange={setLevel}
-      onSelect={setSelectedVideo}
+      onSelect={(video, videos) => {
+        setSuggestions(videos.filter(v => v.id !== video.id));
+        setSelectedVideo(video);
+      }}
       onChangeKey={() => setApiKey('')}
     />
   );

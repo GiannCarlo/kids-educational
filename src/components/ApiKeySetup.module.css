@@ -96,6 +96,57 @@
   margin: 4px 0 12px;
 }
 
+.orDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 14px;
+  color: #bbb;
+  font-size: 0.82rem;
+}
+
+.orDivider::before,
+.orDivider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.qrBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 16px;
+  border: 2px dashed #b39ddb;
+  border-radius: 14px;
+  background: #f3e5f5;
+  color: #6a1b9a;
+  font-size: clamp(0.92rem, 2.5vw, 1rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  font-family: inherit;
+  min-height: 50px;
+}
+
+.qrBtn:hover {
+  background: #e8d5f5;
+  border-color: #9c27b0;
+}
+
+.qrIcon { font-size: 1.4rem; }
+
+.qrHint {
+  font-size: clamp(0.75rem, 2vw, 0.82rem);
+  color: #999;
+  margin: 8px 0 0;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .actions {
   display: flex;
   gap: 10px;

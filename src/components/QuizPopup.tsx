@@ -53,7 +53,7 @@ export const QuizPopup: React.FC<Props> = ({ quiz, level, onCorrect }) => {
     setSelected(null);
     setShake(false);
     setBounce(false);
-    readTimeout.current = setTimeout(readAloud, 500);
+    readTimeout.current = setTimeout(readAloud, 20);
     return () => {
       if (readTimeout.current) clearTimeout(readTimeout.current);
       cancelSpeech();

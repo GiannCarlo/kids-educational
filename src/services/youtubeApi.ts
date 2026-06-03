@@ -55,6 +55,7 @@ export async function searchVideos(
 
 export const CATEGORY_SEARCHES: { category: string; emoji: string; query: string }[] = [
   { category: 'All',      emoji: '🌟', query: 'kids educational songs nursery rhymes preschool toddler' },
+   { category: 'Mickey Mouse', emoji: '🐭', query: 'mickey mouse clubhouse disney junior kids' },
   { category: 'Songs',    emoji: '🎵', query: 'nursery rhymes kids songs toddler preschool' },
   { category: 'Math',     emoji: '🔢', query: 'counting numbers 1 to 10 kids educational preschool' },
   { category: 'Letters',  emoji: '🔤', query: 'alphabet ABC phonics song kids educational' },
@@ -64,5 +65,6 @@ export const CATEGORY_SEARCHES: { category: string; emoji: string; query: string
   { category: 'Science',  emoji: '🔬', query: 'science for kids easy educational preschool' },
   { category: 'Stories',  emoji: '📚', query: 'short animated story for kids bedtime' },
   { category: 'Dance',    emoji: '💃', query: 'kids dance along songs fun movement' },
-  { category: 'Nature',   emoji: '🌿', query: 'nature animals documentary for kids' },
+  { category: 'Nature',        emoji: '🌿', query: 'nature animals documentary for kids' },
+ 
 ];

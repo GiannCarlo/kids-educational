@@ -7,6 +7,7 @@ import styles from './VideoPlayer.module.css';
 
 interface Props {
   video: Video;
+  suggestions: Video[];
   level: Level;
   onBack: () => void;
 }
@@ -21,7 +22,13 @@ declare global {
 
 const EMBED_ERRORS = new Set([100, 101, 150]);
 
-export const VideoPlayer: React.FC<Props> = ({ video, level, onBack }) => {
+export const VideoPlayer: React.FC<Props> = ({ video: initialVideo, suggestions, level, onBack }) => {
+  // Allow switching to a suggestion without going back to the list
+  const [currentVideo, setCurrentVideo] = useState(initialVideo);
+
+  // Reset when parent sends a completely new video
+  useEffect(() => { setCurrentVideo(initialVideo); }, [initialVideo.id]);
+
   const playerRef    = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const intervalRef  = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -81,8 +88,16 @@ export const VideoPlayer: React.FC<Props> = ({ video, level, onBack }) => {
     const init = () => {
       if (!containerRef.current) return;
       playerRef.current = new window.YT.Player(containerRef.current, {
-        videoId:    video.youtubeId,
-        playerVars: { autoplay: 1, rel: 0, modestbranding: 1 },
+        videoId:    currentVideo.youtubeId,
+        playerVars: {
+          autoplay: 1,
+          rel: 0,              // no suggested/related videos
+          modestbranding: 1,   // minimal YouTube branding
+          disablekb: 0,        // allow keyboard controls
+          origin: window.location.origin,
+          fs: 0,               // disable fullscreen (prevents YouTube navigation)
+          controls: 1,         // show standard controls
+        },
         events: {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           onReady: (e: any) => { e.target.playVideo(); tryBuild(e.target); },
@@ -124,7 +139,7 @@ export const VideoPlayer: React.FC<Props> = ({ video, level, onBack }) => {
       playerRef.current = null;
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [video.youtubeId, level]);
+  }, [currentVideo.youtubeId, level]);
 
   useEffect(() => {
     if (activeQuiz) return;
@@ -143,11 +158,20 @@ export const VideoPlayer: React.FC<Props> = ({ video, level, onBack }) => {
     playerRef.current?.playVideo?.();
   };
 
+  const handleSuggestion = (v: Video) => {
+    setCurrentVideo(v);
+    // Scroll to top of player
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const otherVideos = suggestions.filter(v => v.id !== currentVideo.id);
+
   return (
     <div className={styles.page}>
+      {/* ── Header ── */}
       <div className={styles.header}>
         <button className={styles.backBtn} onClick={onBack}>← Back</button>
-        <h2 className={styles.title}>{video.title}</h2>
+        <h2 className={styles.title}>{currentVideo.title}</h2>
         <div className={styles.levelBadge} style={{ background: meta.gradient }}>
           {meta.emoji} {meta.label}
         </div>
@@ -164,14 +188,44 @@ export const VideoPlayer: React.FC<Props> = ({ video, level, onBack }) => {
         </div>
       ) : (
         <>
+          {/* ── Player ── */}
           <div className={styles.playerWrap}>
-            <div ref={containerRef} className={styles.playerInner} />
+            <div className={styles.playerInner}>
+              <div ref={containerRef} className={styles.ytContainer} />
+              {/* Transparent overlay blocks the YouTube title link (top bar) */}
+              <div className={styles.blockTop} />
+              {/* Transparent overlay blocks the YouTube logo link (bottom-right) */}
+              <div className={styles.blockLogo} />
+            </div>
           </div>
+
+          {/* ── Quiz hint ── */}
           <div className={styles.quizHint}>
             {quizzes.length > 0
               ? `💡 ${quizzes.length} question${quizzes.length !== 1 ? 's' : ''} coming — answer them to keep watching!`
               : '⏳ Loading quiz questions…'}
           </div>
+
+          {/* ── Suggestion videos ── */}
+          {otherVideos.length > 0 && (
+            <div className={styles.suggestions}>
+              <h3 className={styles.sugTitle}>📺 Watch Next</h3>
+              <div className={styles.sugScroll}>
+                {otherVideos.map(v => (
+                  <button key={v.id} className={styles.sugCard} onClick={() => handleSuggestion(v)}>
+                    <div className={styles.sugThumbWrap}>
+                      <img src={v.thumbnail} alt={v.title} className={styles.sugThumb} />
+                      <span className={styles.sugPlay}>▶</span>
+                    </div>
+                    <div className={styles.sugInfo}>
+                      <p className={styles.sugVideoTitle}>{v.title}</p>
+                      <p className={styles.sugChannel}>{v.channelTitle}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </>
       )}
 

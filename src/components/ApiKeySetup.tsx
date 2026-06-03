@@ -1,30 +1,42 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { saveApiKey, searchVideos } from '../services/youtubeApi';
 import styles from './ApiKeySetup.module.css';
+
+// Lazy-load the QR scanner so the 370KB decoder only downloads when needed
+const QrScanner = lazy(() => import('./QrScanner').then(m => ({ default: m.QrScanner })));
 
 interface Props {
   onSaved: (key: string) => void;
 }
 
 export const ApiKeySetup: React.FC<Props> = ({ onSaved }) => {
-  const [key, setKey] = useState('');
-  const [testing, setTesting] = useState(false);
-  const [error, setError] = useState('');
-  const [step, setStep] = useState<'info' | 'input'>('info');
+  const [key,        setKey]        = useState('');
+  const [testing,    setTesting]    = useState(false);
+  const [error,      setError]      = useState('');
+  const [step,       setStep]       = useState<'info' | 'input'>('info');
+  const [showScanner, setShowScanner] = useState(false);
 
-  const handleSave = async () => {
-    if (!key.trim()) { setError('Please paste your API key.'); return; }
+  const handleSave = async (apiKey = key) => {
+    if (!apiKey.trim()) { setError('Please paste your API key.'); return; }
     setTesting(true);
     setError('');
     try {
-      await searchVideos('kids song', key.trim(), 1);
-      saveApiKey(key.trim());
-      onSaved(key.trim());
+      await searchVideos('kids song', apiKey.trim(), 1);
+      saveApiKey(apiKey.trim());
+      onSaved(apiKey.trim());
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Invalid API key. Please try again.');
     } finally {
       setTesting(false);
     }
+  };
+
+  const handleQrScan = (text: string) => {
+    setShowScanner(false);
+    setKey(text);
+    setError('');
+    // Auto-test and save the scanned key
+    handleSave(text);
   };
 
   if (step === 'info') {
@@ -49,15 +61,15 @@ export const ApiKeySetup: React.FC<Props> = ({ onSaved }) => {
             </li>
             <li>
               <span className={styles.num}>3</span>
-              <span>Go to <strong>APIs & Services → Library</strong> and enable <strong>YouTube Data API v3</strong></span>
+              <span>Go to <strong>APIs &amp; Services → Library</strong> and enable <strong>YouTube Data API v3</strong></span>
             </li>
             <li>
               <span className={styles.num}>4</span>
-              <span>Go to <strong>APIs & Services → Credentials → Create Credentials → API Key</strong></span>
+              <span>Go to <strong>APIs &amp; Services → Credentials → Create Credentials → API Key</strong></span>
             </li>
             <li>
               <span className={styles.num}>5</span>
-              <span>Copy the key and paste it below — it's <strong>free</strong> (10,000 searches/day)</span>
+              <span>Copy the key and paste it — or generate a QR code and scan it. It's <strong>free</strong> (10,000 searches/day)</span>
             </li>
           </ol>
 
@@ -73,8 +85,8 @@ export const ApiKeySetup: React.FC<Props> = ({ onSaved }) => {
     <div className={styles.page}>
       <div className={styles.card}>
         <div className={styles.icon}>🔑</div>
-        <h1 className={styles.title}>Paste Your API Key</h1>
-        <p className={styles.sub}>Your key is stored only on this device and never sent anywhere except YouTube.</p>
+        <h1 className={styles.title}>Enter Your API Key</h1>
+        <p className={styles.sub}>Stored only on this device — never sent anywhere except YouTube.</p>
 
         <input
           className={styles.input}
@@ -89,13 +101,34 @@ export const ApiKeySetup: React.FC<Props> = ({ onSaved }) => {
 
         {error && <p className={styles.error}>⚠️ {error}</p>}
 
+        {/* QR scan option */}
+        <div className={styles.orDivider}><span>or</span></div>
+
+        <button className={styles.qrBtn} onClick={() => setShowScanner(true)}>
+          <span className={styles.qrIcon}>📷</span>
+          Scan QR Code
+        </button>
+
+        <p className={styles.qrHint}>
+          Generate a QR code from your API key at any free QR generator site, then scan it here.
+        </p>
+
         <div className={styles.actions}>
           <button className={styles.backBtn} onClick={() => setStep('info')}>← Back</button>
-          <button className={styles.primaryBtn} onClick={handleSave} disabled={testing}>
+          <button className={styles.primaryBtn} onClick={() => handleSave()} disabled={testing}>
             {testing ? 'Testing key…' : 'Save & Load Videos 🚀'}
           </button>
         </div>
       </div>
+
+      {showScanner && (
+        <Suspense fallback={null}>
+          <QrScanner
+            onScan={handleQrScan}
+            onClose={() => setShowScanner(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

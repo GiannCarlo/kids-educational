@@ -30,6 +30,33 @@ const LETTER_TEMPLATES: Template[] = [
   { letter: 'X', question: 'X is for...?', correct: '🎹 Xylophone',  wrong: '🧶 Yarn'       },
   { letter: 'Y', question: 'Y is for...?', correct: '🧶 Yarn',       wrong: '🦓 Zebra'      },
   { letter: 'Z', question: 'Z is for...?', correct: '🦓 Zebra',      wrong: '🍎 Apple'      },
+  // Repeat with variations
+  { letter: 'A', question: 'A is for...?', correct: '🐜 Ant',        wrong: '🦋 Butterfly'  },
+  { letter: 'B', question: 'B is for...?', correct: '🎈 Balloon',    wrong: '🧀 Cheese'     },
+  { letter: 'C', question: 'C is for...?', correct: '🚗 Car',        wrong: '🐟 Fish'       },
+  { letter: 'D', question: 'D is for...?', correct: '🦆 Duck',       wrong: '🐘 Elephant'   },
+  { letter: 'E', question: 'E is for...?', correct: '🥚 Egg',        wrong: '🦒 Giraffe'    },
+  { letter: 'F', question: 'F is for...?', correct: '🔥 Fire',       wrong: '🍌 Banana'     },
+  { letter: 'G', question: 'G is for...?', correct: '🎮 Game',       wrong: '🏠 House'      },
+  { letter: 'H', question: 'H is for...?', correct: '🏠 House',      wrong: '🧊 Ice'        },
+  { letter: 'I', question: 'I is for...?', correct: '🍦 Ice Cream',  wrong: '🦑 Jellyfish'  },
+  { letter: 'J', question: 'J is for...?', correct: '🧩 Jigsaw',     wrong: '🔑 Key'        },
+  { letter: 'K', question: 'K is for...?', correct: '🔑 Key',        wrong: '🦎 Lizard'     },
+  { letter: 'L', question: 'L is for...?', correct: '🦎 Lizard',     wrong: '🎤 Microphone' },
+  { letter: 'M', question: 'M is for...?', correct: '🎤 Microphone', wrong: '🪡 Needle'     },
+  { letter: 'N', question: 'N is for...?', correct: '🪡 Needle',     wrong: '🌰 Nut'        },
+  { letter: 'O', question: 'O is for...?', correct: '🌰 Nut',        wrong: '🥞 Pancake'    },
+  { letter: 'P', question: 'P is for...?', correct: '🥞 Pancake',    wrong: '👑 Queen'      },
+  { letter: 'Q', question: 'Q is for...?', correct: '🛴 Skateboard', wrong: '🌟 Star'       },
+  { letter: 'R', question: 'R is for...?', correct: '🌟 Star',       wrong: '🍓 Strawberry' },
+  { letter: 'S', question: 'S is for...?', correct: '🍓 Strawberry', wrong: '🦕 Dinosaur'   },
+  { letter: 'T', question: 'T is for...?', correct: '📞 Telephone',  wrong: '☂️ Umbrella'   },
+  { letter: 'U', question: 'U is for...?', correct: '⛱️ Umbrella',   wrong: '🎻 Violin'     },
+  { letter: 'V', question: 'V is for...?', correct: '🎻 Violin',     wrong: '⌚ Watch'       },
+  { letter: 'W', question: 'W is for...?', correct: '⌚ Watch',       wrong: '❌ X-ray'      },
+  { letter: 'X', question: 'X is for...?', correct: '❌ X-ray',      wrong: '🧶 Yarn'       },
+  { letter: 'Y', question: 'Y is for...?', correct: '🧶 Yarn',       wrong: '🎌 Flag'       },
+  { letter: 'Z', question: 'Z is for...?', correct: '🤐 Zipper',     wrong: '🦁 Lion'       },
 ];
 
 // ── Level 1 · Colors ─────────────────────────────────────────────────────────
@@ -49,6 +76,19 @@ const COLOR_TEMPLATES: Template[] = [
   { question: 'What color is milk?',         correct: '⚪ White',  wrong: '🟡 Yellow'  },
   { question: 'What color is a flamingo?',   correct: '🩷 Pink',   wrong: '🔴 Red'     },
   { question: 'What color is coal?',         correct: '⚫ Black',  wrong: '⚪ White'   },
+  // More color variations
+  { question: 'What color is an apple?',     correct: '🔴 Red',    wrong: '🟢 Green'   },
+  { question: 'What color is a peach?',      correct: '🍑 Orange', wrong: '🔴 Red'     },
+  { question: 'What color is the ocean?',    correct: '🔵 Blue',   wrong: '🟢 Green'   },
+  { question: 'What color is a plum?',       correct: '🟣 Purple', wrong: '🔴 Red'     },
+  { question: 'What color is a lime?',       correct: '💚 Green',  wrong: '🟡 Yellow'  },
+  { question: 'What color is chocolate?',    correct: '🟤 Brown',  wrong: '⚫ Black'   },
+  { question: 'What color is a cherry?',     correct: '🔴 Red',    wrong: '🟤 Brown'   },
+  { question: 'What color is a watermelon?', correct: '🟢 Green',  wrong: '🔴 Red'     },
+  { question: 'What color is a pineapple?',  correct: '🟡 Yellow', wrong: '🟠 Orange'  },
+  { question: 'What color is blueberries?',  correct: '🔵 Blue',   wrong: '🟣 Purple'  },
+  { question: 'What color is a cloud?',      correct: '⚪ White',  wrong: '🔵 Blue'    },
+  { question: 'What color is fire?',         correct: '🔴 Red',    wrong: '🟡 Yellow'  },
 ];
 
 // ── Level 2 · Basic Math ──────────────────────────────────────────────────────
@@ -148,10 +188,18 @@ const BANK: Record<Level, Template[]> = {
   4: BIG_NUMBERS_TEMPLATES,
 };
 
-// Divide video into (count + 1) equal slices and place one question per slice.
-// e.g. 6-minute video, 6 questions → every ~51 s → triggers at 51, 102, 154, 205, 257, 308
-// First trigger is always ≥ 30 s so it doesn't interrupt a 5-second intro.
-function evenTriggers(duration: number, count: number): number[] {
+// For level 1, use 15-second intervals. For others, distribute evenly across the video.
+function getTriggerTimes(level: Level, duration: number, count: number): number[] {
+  if (level === 1) {
+    // Every 15 seconds for level 1, starting at 30s
+    const times: number[] = [];
+    for (let i = 0; i < count; i++) {
+      times.push(30 + i * 15);
+    }
+    return times;
+  }
+
+  // For levels 2-4: distribute evenly
   const interval = duration / (count + 1);
   return Array.from({ length: count }, (_, i) =>
     Math.max(30, Math.floor(interval * (i + 1))),
@@ -161,7 +209,7 @@ function evenTriggers(duration: number, count: number): number[] {
 export function generateLevelQuizzes(level: Level, count: number, duration: number): QuizQuestion[] {
   const bank     = BANK[level];
   const shuffled = [...bank].sort(() => Math.random() - 0.5).slice(0, count);
-  const triggers = evenTriggers(duration, count);
+  const triggers = getTriggerTimes(level, duration, count);
 
   return shuffled.map((t, i) => {
     const flip = Math.random() > 0.5;

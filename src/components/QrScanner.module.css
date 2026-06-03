@@ -1,0 +1,164 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 400;
+  padding: 16px;
+  animation: fadeIn 0.18s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: #1a1a2e;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 28px 24px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+  position: relative;
+  animation: slideUp 0.22s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-radius: 50%;
+  width: 32px; height: 32px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.closeBtn:hover { background: rgba(255,255,255,0.2); }
+
+.title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 8px;
+  padding-right: 28px;
+}
+
+.sub {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.55);
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+/* ── Camera reader ── */
+.readerWrap {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  margin-bottom: 16px;
+}
+
+.reader {
+  width: 100%;
+  /* html5-qrcode injects video + canvas here — let it size naturally */
+}
+
+/* Override html5-qrcode default styles to look clean */
+.reader :global(#qr-scan-box__scan_region) {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.reader :global(video) {
+  border-radius: 12px;
+}
+
+/* Hide the default html5-qrcode dashboard/buttons */
+.reader :global(#qr-scan-box__dashboard) {
+  display: none !important;
+}
+
+/* Animated scanning frame overlay */
+.scanFrame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 220px;
+  height: 220px;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  pointer-events: none;
+  background:
+    linear-gradient(#fff, #fff) top    left  / 30px 3px no-repeat,
+    linear-gradient(#fff, #fff) top    left  / 3px 30px no-repeat,
+    linear-gradient(#fff, #fff) top    right / 30px 3px no-repeat,
+    linear-gradient(#fff, #fff) top    right / 3px 30px no-repeat,
+    linear-gradient(#fff, #fff) bottom left  / 30px 3px no-repeat,
+    linear-gradient(#fff, #fff) bottom left  / 3px 30px no-repeat,
+    linear-gradient(#fff, #fff) bottom right / 30px 3px no-repeat,
+    linear-gradient(#fff, #fff) bottom right / 3px 30px no-repeat;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+/* ── States ── */
+.errorBox {
+  background: rgba(198,40,40,0.12);
+  border: 1px solid rgba(198,40,40,0.3);
+  border-radius: 14px;
+  padding: 20px 16px;
+  margin-bottom: 16px;
+}
+.errorText { color: #ef9a9a; font-size: 0.9rem; font-weight: 600; margin: 0 0 6px; }
+.errorHint { color: rgba(255,255,255,0.45); font-size: 0.8rem; margin: 0; }
+
+.successBox {
+  padding: 28px 16px;
+  margin-bottom: 16px;
+}
+.successIcon  { font-size: 3.5rem; margin-bottom: 12px; animation: pop 0.4s ease; }
+.successText  { color: #a5d6a7; font-size: 1rem; font-weight: 700; margin: 0; }
+
+@keyframes pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+
+.cancelBtn {
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+  border-radius: 50px;
+  padding: 10px 28px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+  min-height: 42px;
+}
+.cancelBtn:hover { background: rgba(255,255,255,0.14); }
