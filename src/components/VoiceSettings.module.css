@@ -1,0 +1,214 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 16px;
+  animation: fadeIn 0.18s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.panel {
+  background: #fff;
+  border-radius: 22px;
+  padding: clamp(22px, 5vw, 32px) clamp(18px, 4vw, 28px);
+  max-width: 460px;
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+  position: relative;
+  animation: slideUp 0.25s ease;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: #f5f5f5;
+  border: none;
+  border-radius: 50%;
+  width: 34px; height: 34px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #555;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.closeBtn:hover { background: #e0e0e0; }
+
+.title {
+  font-size: clamp(1.2rem, 4vw, 1.4rem);
+  font-weight: 800;
+  color: #1a1a2e;
+  margin: 0 0 12px;
+  padding-right: 36px;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: clamp(0.76rem, 2vw, 0.82rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.badgeOn  { background: #e8f5e9; color: #2e7d32; }
+.badgeOff { background: #fff3e0; color: #e65100; }
+
+.desc {
+  font-size: clamp(0.82rem, 2.2vw, 0.88rem);
+  color: #555;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+
+.link {
+  display: inline-block;
+  font-size: clamp(0.8rem, 2vw, 0.85rem);
+  font-weight: 700;
+  color: #7c43bd;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.link:hover { text-decoration: underline; }
+
+.label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #444;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  font-size: clamp(0.82rem, 2.5vw, 0.95rem);
+  font-family: monospace;
+  color: #333;
+  outline: none;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  transition: border-color 0.2s;
+  min-height: 46px;
+}
+
+.input:focus { border-color: #7c43bd; }
+
+.error {
+  font-size: clamp(0.8rem, 2vw, 0.85rem);
+  color: #c62828;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+/* ── Voice picker ── */
+.voices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.voiceBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  background: #fafafa;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+  font-family: inherit;
+  position: relative;
+  min-height: 48px;
+}
+
+.voiceBtn:hover { border-color: #ce93d8; background: #f3e5f5; }
+.voiceActive    { border-color: #7c43bd !important; background: #f3e5f5 !important; }
+
+.voiceName {
+  font-size: clamp(0.88rem, 2.5vw, 0.95rem);
+  font-weight: 800;
+  color: #1a1a2e;
+  min-width: 54px;
+}
+
+.voiceDesc {
+  font-size: clamp(0.76rem, 2vw, 0.8rem);
+  color: #777;
+}
+
+.voiceTick {
+  margin-left: auto;
+  font-size: 1rem;
+  color: #7c43bd;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.previewHint {
+  font-size: clamp(0.72rem, 1.8vw, 0.76rem);
+  color: #aaa;
+  margin: 0 0 18px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.saveBtn {
+  background: linear-gradient(135deg, #7c43bd, #512da8);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-size: clamp(0.88rem, 2.5vw, 0.95rem);
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.2s;
+  box-shadow: 0 4px 14px rgba(124,67,189,0.4);
+  min-height: 46px;
+}
+
+.saveBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+.saveBtn:hover:not(:disabled) { opacity: 0.9; }
+
+.removeBtn {
+  background: transparent;
+  color: #c62828;
+  border: 2px solid #ef9a9a;
+  border-radius: 50px;
+  padding: 12px 18px;
+  font-size: clamp(0.82rem, 2vw, 0.88rem);
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+  min-height: 46px;
+}
+
+.removeBtn:hover { background: #ffebee; }

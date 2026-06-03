@@ -1,0 +1,80 @@
+.bar {
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding: 14px clamp(12px, 4vw, 24px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.barLabel {
+  font-size: clamp(0.75rem, 2vw, 0.85rem);
+  font-weight: 800;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cards {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+}
+
+.cards::-webkit-scrollbar { display: none; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: clamp(8px, 2vw, 11px) clamp(14px, 3vw, 20px);
+  border-radius: 14px;
+  border: 2px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 62px;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.card.active {
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+  transform: translateY(-2px);
+}
+
+.emoji {
+  font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+  line-height: 1;
+}
+
+.label {
+  font-size: clamp(0.7rem, 2vw, 0.78rem);
+  font-weight: 800;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.name {
+  font-size: clamp(0.72rem, 2vw, 0.82rem);
+  font-weight: 700;
+  color: inherit;
+  opacity: 0.9;
+}
+
+.card:not(.active) .label { color: #888; }
+.card:not(.active) .name  { color: #333; }
